@@ -6,7 +6,8 @@ import com.jet.assignment.entity.Restaurant;
 
 
 public interface RestaurantService {
-    Restaurant saveRestaurant();
+    void importRestaurants();
+    Restaurant saveRestaurant(Restaurant restaurant);
     Restaurant getRestaurantById(Long id);
-    List<Restaurant> fetchRestaurants();
+    List<Restaurant> getRestaurants();
 }
