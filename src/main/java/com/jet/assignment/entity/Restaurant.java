@@ -1,12 +1,26 @@
 package com.jet.assignment.entity;
 
+import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 
 @Entity
 public class Restaurant {
+
+    protected Restaurant() {}
+
+    public Restaurant(Long id, String name, String uniqueName) {
+        this.id = id;
+        this.name = name;
+        this.uniqueName = uniqueName;
+
+        this.address = new Address();
+        this.rating = new Rating();
+        this.cuisines = new ArrayList<>();
+    }
 
     @Id
     private Long id;
@@ -14,15 +28,49 @@ public class Restaurant {
     private String name;
     private String uniqueName;
 
-    private String city;
-    private String firstLine;
-    private String postalCode;
-    private float[] coordinates;
+    private Address address;
 
-    private int ratingCount;
-    private int ratingStar;
+    private Rating rating;
 
-    private List<String> cuisines; // TODO: convert this to a custom Cuisine class
+    @ElementCollection
+    private List<Cuisine> cuisines;
 
-    //TODO: create required functions & constructor
+    public Long getId() {
+        return this.id;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public String getUniqueName() {
+        return this.uniqueName;
+    }
+
+    public Address getAddress() {
+        return this.address;
+    }
+
+    public Rating getRating() {
+        return this.rating;
+    }
+
+    public List<Cuisine> getCuisines() {
+        return this.cuisines;
+    }
+
+    public void setAddress(String newCity, String newFirstLine, String newPostalCode) {
+        this.address.setCity(newCity);
+        this.address.setFirstLine(newFirstLine);
+        this.address.setPostalCode(newPostalCode);
+    }
+
+    public void setRating(Long newCount, Integer newStar) {
+        this.rating.setCount(newCount);
+        this.rating.setStar(newStar);
+    }
+
+    public void addCuisine(Cuisine newCuisine) {
+        this.cuisines.add(newCuisine);
+    }
 }
