@@ -11,6 +11,12 @@ body,
   height: 100%;
 }
 
+.restaurant-filter {
+  flex: 0 0 auto;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
 .restaurant-container {
   flex: 1;
   min-height: 0;
