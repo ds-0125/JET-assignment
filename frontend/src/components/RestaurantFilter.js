@@ -9,22 +9,28 @@ class RestaurantFilter extends Component {
     }
 
     componentDidMount() {
-        fetch('cuisines')
+        fetch('/cuisines')
             .then(res => res.json())
             .then(data => this.setState({ cuisines: data}))
     }
 
     render() {
         const { cuisines } = this.state;
+        const { selectedCuisine, onCuisineChange } = this.props;
 
         return (
             <div className="restaurant-filter">
                 <FormControl variant="standard" sx={{ m:1, minWidth: 200}}>
                     <InputLabel id="cuisine-select-label">Cuisine</InputLabel>
-                    <Select id="cuisine-select">
+                    <Select
+                        labelId="cuisine-select-label"
+                        id="cuisine-select"
+                        value={selectedCuisine}
+                        onChange={onCuisineChange}
+                    >
                         <MenuItem value="">All</MenuItem>
                         {cuisines.map((c => 
-                            <MenuItem value={c.uniqueName}>{c.name}</MenuItem>
+                            <MenuItem key={c.uniqueName} value={c.uniqueName}>{c.name}</MenuItem>
                         ))}
                     </Select>
                 </FormControl>
