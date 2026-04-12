@@ -9,6 +9,7 @@ import org.springframework.web.client.RestTemplate;
 
 import com.jet.assignment.entity.Cuisine;
 import com.jet.assignment.entity.Restaurant;
+import com.jet.assignment.repo.CuisineRepository;
 import com.jet.assignment.repo.RestaurantRepository;
 
 import tools.jackson.databind.JsonNode;
@@ -19,10 +20,15 @@ public class RestaurantServiceImpl implements RestaurantService{
     @Autowired 
     private RestaurantRepository restaurantRepository;
 
+    @Autowired
+    private CuisineRepository cuisineRepository;
+
     private final RestTemplate restTemplate = new RestTemplate();
 
     @Override
     public void importRestaurants() {
+
+
         String url = "https://uk.api.just-eat.io/discovery/uk/restaurants/enriched/bypostcode/EC4M7RF";
 
         JsonNode root = restTemplate.getForObject(url, JsonNode.class);
@@ -41,7 +47,6 @@ public class RestaurantServiceImpl implements RestaurantService{
                 node.get("uniqueName").asString()
             );
 
-            // address
             JsonNode address = node.get("address");
             if (address != null) {
                 r.setAddress(
@@ -51,7 +56,6 @@ public class RestaurantServiceImpl implements RestaurantService{
                 );
             }
 
-            // rating
             JsonNode rating = node.get("rating");
             if (rating != null) {
                 r.setRating(
@@ -60,11 +64,14 @@ public class RestaurantServiceImpl implements RestaurantService{
                 );
             }
 
-            // cuisines
             JsonNode cuisines = node.get("cuisines");
             if (cuisines != null && cuisines.isArray()) {
                 for (JsonNode c : cuisines) {
-                    r.addCuisine(new Cuisine(c.get("name").asString(), c.get("uniqueName").asString()));
+                    String uniqueName = c.get("uniqueName").asString();
+
+                    Cuisine cuisine = cuisineRepository.findByUniqueName(uniqueName);
+
+                    r.addCuisine(cuisine);
                 }
             }
 
@@ -72,11 +79,6 @@ public class RestaurantServiceImpl implements RestaurantService{
         }
 
         restaurantRepository.saveAll(restaurants);
-    }
-
-    @Override
-    public Restaurant saveRestaurant(Restaurant restaurant) {
-        return restaurantRepository.save(restaurant);
     }
 
     @Override

@@ -6,6 +6,9 @@ import java.util.List;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 
 @Entity
 public class Restaurant {
@@ -32,7 +35,12 @@ public class Restaurant {
 
     private Rating rating;
 
-    @ElementCollection
+    @ManyToMany
+    @JoinTable(
+        name = "restaurant_cuisine",
+        joinColumns = @JoinColumn(name = "restaurant_id"),
+        inverseJoinColumns = @JoinColumn(name = "cuisine_id")
+    )
     private List<Cuisine> cuisines;
 
     public Long getId() {
