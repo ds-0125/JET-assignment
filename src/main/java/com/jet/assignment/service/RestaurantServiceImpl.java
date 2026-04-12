@@ -87,6 +87,12 @@ public class RestaurantServiceImpl implements RestaurantService{
     }
 
     @Override
+    public List<Restaurant> getRestaurantsByCuisine(String uniqueName) {
+        return restaurantRepository.findByCuisines_UniqueName(uniqueName);
+    }
+
+
+    @Override
     public List<Restaurant> getRestaurants() {
         return restaurantRepository.findAll();
     }

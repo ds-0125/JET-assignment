@@ -22,6 +22,4 @@ public class CuisineController {
     public List<Cuisine> getCuisines() {
         return cuisineService.getCuisines();
     }
-    
-
 }
