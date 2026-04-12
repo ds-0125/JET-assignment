@@ -13,7 +13,7 @@ body,
 
 .restaurant-filter {
   flex: 0 0 auto;
-  padding: 16px;
+  padding-left: 16px;
   box-sizing: border-box;
 }
 
@@ -32,10 +32,19 @@ body,
   height: 100%;
 }
 
-.restaurant-details {
+.restaurant-overview {
   flex: 1;
   min-width: 0;
   border-right: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.restaurant-details {
+  display: flex;
+  align-items: center;
+}
+
+.restaurant-name {
+  margin: 8px;
 }
 
 .restaurant-cuisines {

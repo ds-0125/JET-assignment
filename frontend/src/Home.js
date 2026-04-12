@@ -5,12 +5,24 @@ import RestaurantFilter from './components/RestaurantFilter';
 import RestaurantGrid from './components/RestaurantGrid';
 
 class Home extends Component {
+    state = {
+        selectedCuisine: ''
+    };
+
+    handleCuisineChange = (event) => {
+        this.setState({ selectedCuisine: event.target.value });
+    };
 
     render() {
+        const { selectedCuisine } = this.state;
+
         return (
             <div className="App">
-                <RestaurantFilter></RestaurantFilter>
-                <RestaurantGrid></RestaurantGrid>
+                <RestaurantFilter
+                    selectedCuisine={selectedCuisine}
+                    onCuisineChange={this.handleCuisineChange}
+                />
+                <RestaurantGrid selectedCuisine={selectedCuisine} />
             </div>
         );
     }

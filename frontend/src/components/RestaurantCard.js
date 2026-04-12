@@ -1,5 +1,5 @@
 import { Component } from "react";
-import { Card, CardContent, Typography } from '@mui/material'
+import { Card, CardContent, CardMedia, Typography } from '@mui/material'
 import StarRoundedIcon from '@mui/icons-material/StarRounded';
 
 class RestaurantCard extends Component {
@@ -11,16 +11,23 @@ class RestaurantCard extends Component {
 
         return (
             <Card className="restaurant-card">
-                <CardContent className="restaurant-details">
-                    <Typography variant="h6" component="h2">
-                        {restaurant.name}
-                    </Typography>
+                <CardContent className="restaurant-overview">
+                    <CardMedia 
+                        sx={{height: 50}}
+                        image={restaurant.logoUrl}
+                    />
+                    <div className="restaurant-details">
+                        <Typography className="restaurant-name" variant="h7">
+                            {restaurant.name}
+                        </Typography>
 
-                    <Typography>
-                        <StarRoundedIcon />{ratingLine}
-                    </Typography>
+                        <Typography className="restaurant-rating" sx={{ color: 'text.secondary' }}>
+                            <StarRoundedIcon fontSize="small" sx={{ verticalAlign: 'middle', mr: 0.5 }} />
+                            {ratingLine}
+                        </Typography>
+                    </div>
 
-                    <Typography className="address">
+                    <Typography sx={{ color: 'text.secondary', mb: 1 }}>
                         {addressLine}
                     </Typography>
                 </CardContent>
@@ -28,7 +35,7 @@ class RestaurantCard extends Component {
                     <Typography variant="subtitle1" component="h3">
                         Cuisines
                     </Typography>
-                    <Typography>
+                    <Typography sx={{ color: 'text.secondary', mb: 1.5 }}>
                         {cuisinesLine}
                     </Typography>
                 </CardContent>

@@ -10,7 +10,20 @@ class RestaurantGrid extends Component {
     }
 
     componentDidMount() {
-        fetch('/restaurants')
+        this.loadRestaurants();
+    }
+
+    componentDidUpdate(prevProps) {
+        if (prevProps.selectedCuisine !== this.props.selectedCuisine) {
+            this.loadRestaurants();
+        }
+    }
+
+    loadRestaurants() {
+        const { selectedCuisine } = this.props;
+        const query = selectedCuisine ? `?cuisine=${encodeURIComponent(selectedCuisine)}` : '';
+
+        fetch(`/restaurants${query}`)
             .then(res => res.json())
             .then(data => this.setState({ restaurants: data }));
     }
@@ -22,11 +35,11 @@ class RestaurantGrid extends Component {
 
         return (
             <Grid container className="restaurant-container" spacing={{md: 3}} columns={{md:12}} sx={{p:2}}>
-                    {firstTen.map((r =>
-                        <Grid item className="restaurant-item" size={{md: 6}}>
-                            <RestaurantCard key={r.id} restaurant={r}/>
+                    {firstTen.map((r) =>
+                        <Grid key={r.id} item className="restaurant-item" size={{md: 6}}>
+                            <RestaurantCard restaurant={r}/>
                         </Grid>
-                    ))}
+                    )}
             </Grid>
         );
     }
