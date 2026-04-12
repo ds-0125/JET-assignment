@@ -25,14 +25,16 @@ public class CuisineServiceImpl implements CuisineService {
         String url = "https://uk.api.just-eat.io/discovery/uk/restaurants/enriched/bypostcode/EC4M7RF";
 
         JsonNode root = restTemplate.getForObject(url, JsonNode.class);
+        JsonNode meta = root.get("metaData");
 
-        if (root == null || root.get("cuisineDetails") == null) {
+        if (meta == null || meta.get("cuisineDetails") == null) {
             return;
         }
 
         List<Cuisine> cuisines = new ArrayList<>();
 
-        for (JsonNode node : root.get("cuisineDetails")) {
+
+        for (JsonNode node : meta.get("cuisineDetails")) {
             
             Cuisine c = new Cuisine(
                 node.get("name").asString(), 
