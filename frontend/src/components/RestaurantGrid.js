@@ -34,7 +34,7 @@ class RestaurantGrid extends Component {
         const firstTen = restaurants.slice(0, 10);
 
         return (
-            <Grid container className="restaurant-container" spacing={{md: 3}} columns={{md:12}} sx={{p:2}}>
+            <Grid container className="restaurant-container" spacing={{md: 1.5}} columns={{md:12}} sx={{p:2}}>
                     {firstTen.map((r) =>
                         <Grid key={r.id} item className="restaurant-item" size={{md: 6}}>
                             <RestaurantCard restaurant={r}/>

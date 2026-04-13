@@ -6,48 +6,92 @@ body,
 }
 
 .App {
-  display: flex;
-  flex-direction: column;
   height: 100%;
 }
 
 .restaurant-filter {
-  flex: 0 0 auto;
-  padding-left: 16px;
-  box-sizing: border-box;
+  padding: 0;
+  margin: 0 10px 0;
 }
 
 .restaurant-container {
-  flex: 1;
-  min-height: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(5, minmax(0, 1fr));
   box-sizing: border-box;
 }
 
+.restaurant-item {
+  display: flex;
+  justify-content: center;
+}
+
 .restaurant-card {
-  display: flex;
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: 100px 50% 120px;
+
+  border-radius: 12px;
+  padding: 12px;
+  align-self: center;
   height: 100%;
+  width: 80%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
-.restaurant-overview {
-  flex: 1;
-  min-width: 0;
-  border-right: 1px solid rgba(0, 0, 0, 0.1);
+.restaurant-card:hover {
+  transform: translateY(-2px);
+  transition: 0.2s ease;
 }
 
-.restaurant-details {
+.restaurant-logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  background-size: contain;
+}
+
+.restaurant-main {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .restaurant-name {
-  margin: 8px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.restaurant-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: #555;
+}
+
+.restaurant-address {
+  color: #999;
+  margin: 4px;
 }
 
 .restaurant-cuisines {
-  flex: 1;
-  min-width: 0;
+  display: flex;
+  justify-content: left;
+  flex-direction: column;
+  height: 100%;
+}
+
+.cuisines-title {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #444;
+}
+
+.cuisines-list span {
+  display: block;
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 2px;
+  white-space: nowrap;
 }

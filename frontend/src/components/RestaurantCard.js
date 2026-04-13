@@ -1,44 +1,40 @@
 import { Component } from "react";
-import { Card, CardContent, CardMedia, Typography } from '@mui/material'
+import { Card, CardMedia, Typography } from '@mui/material'
 import StarRoundedIcon from '@mui/icons-material/StarRounded';
 
 class RestaurantCard extends Component {
     render() {
         const { restaurant } = this.props;
-        const addressLine = restaurant.address.firstLine + ", " + restaurant.address.postalCode + " " + restaurant.address.city;
+        // const addressLine = ;
         const ratingLine = restaurant.rating.star + " (" + restaurant.rating.count + ")";
-        const cuisinesLine = restaurant.cuisines?.map(c => c.name).join(", ") || "No cuisines listed";
+        const cuisinesLine = restaurant.cuisines.map(c => (<span>{c.name}</span>));
 
         return (
             <Card className="restaurant-card">
-                <CardContent className="restaurant-overview">
-                    <CardMedia 
-                        sx={{height: 50}}
-                        image={restaurant.logoUrl}
-                    />
-                    <div className="restaurant-details">
-                        <Typography className="restaurant-name" variant="h7">
-                            {restaurant.name}
-                        </Typography>
+                <CardMedia 
+                    className="restaurant-logo"
+                    image={restaurant.logoUrl}
+                />
 
-                        <Typography className="restaurant-rating" sx={{ color: 'text.secondary' }}>
-                            <StarRoundedIcon fontSize="small" sx={{ verticalAlign: 'middle', mr: 0.5 }} />
-                            {ratingLine}
-                        </Typography>
+                <div className="restaurant-main">
+                    <Typography className="restaurant-name">
+                        {restaurant.name}
+                    </Typography>
+
+                    <div className="restaurant-rating">
+                        <StarRoundedIcon fontSize="small" />
+                        <span>{ratingLine}</span>
                     </div>
 
-                    <Typography sx={{ color: 'text.secondary', mb: 1 }}>
-                        {addressLine}
+                    <Typography className="restaurant-address" frontSize="small">
+                        {restaurant.address.firstLine + ", " + restaurant.address.postalCode + " " + restaurant.address.city}
                     </Typography>
-                </CardContent>
-                <CardContent className="restaurant-cuisines">
-                    <Typography variant="subtitle1" component="h3">
-                        Cuisines
-                    </Typography>
-                    <Typography sx={{ color: 'text.secondary', mb: 1.5 }}>
-                        {cuisinesLine}
-                    </Typography>
-                </CardContent>
+                </div>
+
+                <div className="restaurant-cuisines">
+                    <div className="cuisines-title">Cuisines</div>
+                    <div className="cuisines-list">{cuisinesLine}</div>
+                </div>
             </Card>
         );
     }
