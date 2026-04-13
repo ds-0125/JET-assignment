@@ -19,7 +19,6 @@ class RestaurantFilter extends Component {
         const { selectedCuisine, onCuisineChange } = this.props;
 
         return (
-            <div className="restaurant-filter">
                 <FormControl variant="standard" sx={{ m:1, minWidth: 200}}>
                     <InputLabel id="cuisine-select-label">Cuisine</InputLabel>
                     <Select
@@ -34,7 +33,6 @@ class RestaurantFilter extends Component {
                         ))}
                     </Select>
                 </FormControl>
-            </div>
         )
 
     }

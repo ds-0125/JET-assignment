@@ -1,8 +1,8 @@
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { Component } from 'react';
-import RestaurantFilter from './components/RestaurantFilter';
 import RestaurantGrid from './components/RestaurantGrid';
+import TopBar from './components/TopBar';
 
 class Home extends Component {
     state = {
@@ -18,10 +18,9 @@ class Home extends Component {
 
         return (
             <div className="App">
-                <RestaurantFilter
+                <TopBar 
                     selectedCuisine={selectedCuisine}
-                    onCuisineChange={this.handleCuisineChange}
-                />
+                    onCuisineChange={this.handleCuisineChange}/>
                 <RestaurantGrid selectedCuisine={selectedCuisine} />
             </div>
         );
