@@ -1,5 +1,6 @@
 package com.jet.assignment.controller;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,10 +22,18 @@ public class RestaurantController {
     private RestaurantService restaurantService;
     
     @GetMapping
-    public List<Restaurant> getRestaurants(@RequestParam(required = false) String cuisine) {
-        if (cuisine != null && !cuisine.isBlank()) {
+    public List<Restaurant> getRestaurants(@RequestParam(required = false) String name, @RequestParam(required = false) String cuisine) {
+        boolean hasName = name != null && !name.isBlank();
+        boolean hasCuisine = cuisine != null && !cuisine.isBlank();
+        List<Restaurant> restaurants = new ArrayList<>();
+        if (hasCuisine && hasName) {
+            restaurants = restaurantService.getRestaurantsByCuisine(cuisine);
+            restaurants.retainAll(restaurantService.getRestaurantsByName(name));
+        } else if (hasName) {
+            return restaurantService.getRestaurantsByName(name);
+        } else if (hasCuisine) {
             return restaurantService.getRestaurantsByCuisine(cuisine);
         }
-        return restaurantService.getRestaurants();
+        return restaurants;
     }
 }

@@ -92,6 +92,11 @@ public class RestaurantServiceImpl implements RestaurantService{
         return restaurantRepository.findByCuisines_UniqueName(uniqueName);
     }
 
+    @Override
+    public List<Restaurant> getRestaurantsByName(String name) {
+        return restaurantRepository.findByNameContainingIgnoreCase(name);
+    }
+
 
     @Override
     public List<Restaurant> getRestaurants() {

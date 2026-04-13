@@ -9,5 +9,5 @@ import com.jet.assignment.entity.Cuisine;;
 public interface CuisineRepository extends JpaRepository<Cuisine, Long> {
 
     Cuisine findByUniqueName(String uniqueName);
-    
+    Cuisine findByName(String name);
 }

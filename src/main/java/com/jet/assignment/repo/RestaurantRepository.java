@@ -11,5 +11,5 @@ import com.jet.assignment.entity.Restaurant;
 public interface RestaurantRepository extends JpaRepository<Restaurant, Long> {
 
     List<Restaurant> findByCuisines_UniqueName(String uniqueName);
-
+    List<Restaurant> findByNameContainingIgnoreCase(String name);
 }
