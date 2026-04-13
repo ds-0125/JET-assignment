@@ -13,7 +13,6 @@ body,
   position: sticky;
   top: 0;
   display: flex;
-  align-items: center;
   justify-content: space-between;
   padding: 20px;
   background-color: #f8f8f8;
@@ -21,8 +20,19 @@ body,
 }
 
 .restaurant-filter {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cuisine-filter {
   padding: 0;
   margin: 0 10px 0;
+}
+
+.restaurant-search {
+  margin: 0 10px;
+  width: 200px
 }
 
 .restaurant-container {

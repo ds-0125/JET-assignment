@@ -14,16 +14,29 @@ class RestaurantGrid extends Component {
     }
 
     componentDidUpdate(prevProps) {
-        if (prevProps.selectedCuisine !== this.props.selectedCuisine) {
+        if (
+            prevProps.selectedCuisine !== this.props.selectedCuisine ||
+            prevProps.searchTerm !== this.props.searchTerm
+        ) {
             this.loadRestaurants();
         }
     }
 
     loadRestaurants() {
-        const { selectedCuisine } = this.props;
-        const query = selectedCuisine ? `?cuisine=${encodeURIComponent(selectedCuisine)}` : '';
+        const { selectedCuisine, searchTerm } = this.props;
+        const params = new URLSearchParams();
 
-        fetch(`/restaurants${query}`)
+        if (selectedCuisine) {
+            params.append('cuisine', selectedCuisine);
+        }
+        if (searchTerm) {
+            params.append('name', searchTerm);
+        }
+
+        const query = params.toString();
+        const url = query ? `/restaurants?${query}` : '/restaurants';
+
+        fetch(url)
             .then(res => res.json())
             .then(data => this.setState({ restaurants: data }));
     }

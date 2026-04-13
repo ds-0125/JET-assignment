@@ -6,22 +6,30 @@ import TopBar from './components/TopBar';
 
 class Home extends Component {
     state = {
-        selectedCuisine: ''
+        selectedCuisine: '',
+        searchTerm: ''
     };
 
     handleCuisineChange = (event) => {
         this.setState({ selectedCuisine: event.target.value });
     };
 
+    handleSearchChange = (event) => {
+        this.setState({ searchTerm: event.target.value });
+    };
+
     render() {
-        const { selectedCuisine } = this.state;
+        const { selectedCuisine, searchTerm } = this.state;
 
         return (
             <div className="App">
                 <TopBar 
                     selectedCuisine={selectedCuisine}
-                    onCuisineChange={this.handleCuisineChange}/>
-                <RestaurantGrid selectedCuisine={selectedCuisine} />
+                    searchTerm={searchTerm}
+                    onCuisineChange={this.handleCuisineChange}
+                    onSearchChange={this.handleSearchChange}
+                />
+                <RestaurantGrid selectedCuisine={selectedCuisine} searchTerm={searchTerm} />
             </div>
         );
     }
