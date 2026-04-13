@@ -15,10 +15,11 @@ public class Restaurant {
 
     protected Restaurant() {}
 
-    public Restaurant(Long id, String name, String uniqueName) {
+    public Restaurant(Long id, String name, String uniqueName, String logoUrl) {
         this.id = id;
         this.name = name;
         this.uniqueName = uniqueName;
+        this.logoUrl = logoUrl;
 
         this.address = new Address();
         this.rating = new Rating();
@@ -32,8 +33,9 @@ public class Restaurant {
     private String uniqueName;
 
     private Address address;
-
     private Rating rating;
+
+    private String logoUrl;
 
     @ManyToMany
     @JoinTable(
@@ -61,6 +63,10 @@ public class Restaurant {
 
     public Rating getRating() {
         return this.rating;
+    }
+
+    public String getLogoUrl() {
+        return this.logoUrl;
     }
 
     public List<Cuisine> getCuisines() {

@@ -44,7 +44,8 @@ public class RestaurantServiceImpl implements RestaurantService{
             Restaurant r = new Restaurant(
                 node.get("id").asLong(),
                 node.get("name").asString(),
-                node.get("uniqueName").asString()
+                node.get("uniqueName").asString(),
+                node.get("logoUrl").asString()
             );
 
             JsonNode address = node.get("address");
