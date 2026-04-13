@@ -29,7 +29,7 @@ As for the front-end I decided to go with a simple grid view of 10 restaurants c
 ## Improvements
 Well for this section I could make it endless if we had the room and time, but we do not so I will stick to the point and keep it short. 
 
-First of all it had probably already been noticed that the web application is very plain and simple. The biggest issue I found in practicality is that the way the cuisines are shown at this moment is a bit not thought out and could have had a better/nicer layout.
+First of all it had probably already been noticed that the web application is very plain and simple, as design and styling is not my strongest point. The biggest issue I found in practicality is that the way the cuisines are shown at this moment is a bit not thought out and could have had a better/nicer layout.
 
 More over I was eventually not able to write tests, which I think is mostly important on the back-end to ensure that we receive our data as desired. Yes, I know this should be done before implementing a piece of code😅. I believe the Early Careers program could help me a long way in improving this habit.
 
