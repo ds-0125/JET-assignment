@@ -29,7 +29,7 @@ class RestaurantFilter extends Component {
                     >
                         <MenuItem value="">All</MenuItem>
                         {cuisines.map((c => 
-                            <MenuItem key={c.uniqueName} value={c.uniqueName}>{c.name}</MenuItem>
+                            <MenuItem key={c.uniqueName} value={c.uniqueName}>{c.name + " (" + c.count + ")"}</MenuItem>
                         ))}
                     </Select>
                 </FormControl>

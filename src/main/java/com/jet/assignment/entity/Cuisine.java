@@ -35,4 +35,8 @@ public class Cuisine {
     public String getUniqueName() {
         return this.uniqueName;
     }
+
+    public Integer getCount() {
+        return this.count;
+    }
 }
