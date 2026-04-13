@@ -5,7 +5,7 @@ import StarRoundedIcon from '@mui/icons-material/StarRounded';
 class RestaurantCard extends Component {
     render() {
         const { restaurant } = this.props;
-        // const addressLine = ;
+        const addressLine = restaurant.address.firstLine + ", " + restaurant.address.postalCode + " " + restaurant.address.city;
         const ratingLine = restaurant.rating.star + " (" + restaurant.rating.count + ")";
         const cuisinesLine = restaurant.cuisines.map(c => (<span>{c.name}</span>));
 
@@ -17,17 +17,17 @@ class RestaurantCard extends Component {
                 />
 
                 <div className="restaurant-main">
-                    <Typography className="restaurant-name">
+                    <Typography className="restaurant-name" variant="text.primary">
                         {restaurant.name}
                     </Typography>
 
-                    <div className="restaurant-rating">
+                    <div className="restaurant-rating" variant="text.secondary">
                         <StarRoundedIcon fontSize="small" />
-                        <span>{ratingLine}</span>
+                        {ratingLine}
                     </div>
 
-                    <Typography className="restaurant-address" frontSize="small">
-                        {restaurant.address.firstLine + ", " + restaurant.address.postalCode + " " + restaurant.address.city}
+                    <Typography className="restaurant-address" variant="text.tertiary">
+                        {addressLine}
                     </Typography>
                 </div>
 
