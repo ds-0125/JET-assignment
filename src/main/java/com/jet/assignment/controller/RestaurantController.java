@@ -25,15 +25,16 @@ public class RestaurantController {
     public List<Restaurant> getRestaurants(@RequestParam(required = false) String name, @RequestParam(required = false) String cuisine) {
         boolean hasName = name != null && !name.isBlank();
         boolean hasCuisine = cuisine != null && !cuisine.isBlank();
-        List<Restaurant> restaurants = new ArrayList<>();
+
         if (hasCuisine && hasName) {
-            restaurants = restaurantService.getRestaurantsByCuisine(cuisine);
+            List<Restaurant> restaurants = restaurantService.getRestaurantsByCuisine(cuisine);
             restaurants.retainAll(restaurantService.getRestaurantsByName(name));
+            return restaurants;
         } else if (hasName) {
             return restaurantService.getRestaurantsByName(name);
         } else if (hasCuisine) {
             return restaurantService.getRestaurantsByCuisine(cuisine);
         }
-        return restaurants;
+        return restaurantService.getRestaurants();
     }
 }
